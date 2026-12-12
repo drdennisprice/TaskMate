@@ -358,6 +358,18 @@ body {
   line-height: 1;
 }
 
+.category-section__menu {
+  margin-left: auto;
+  font-size: 15px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.category-section__menu:hover {
+  background: rgba(127, 127, 127, 0.2);
+  color: var(--text, inherit);
+}
+
 .category-section__color {
   width: 10px;
   height: 10px;

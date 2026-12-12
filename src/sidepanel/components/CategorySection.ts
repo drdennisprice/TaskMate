@@ -63,9 +63,16 @@ export function createCategorySection(
   const menuBtn = document.createElement('button');
   menuBtn.type = 'button';
   menuBtn.className = 'category-section__menu';
-  menuBtn.textContent = '···';
-  menuBtn.title = 'Edit category';
+  menuBtn.textContent = '✎';
+  menuBtn.title = 'Edit or delete category';
+  menuBtn.setAttribute('aria-label', 'Edit or delete category');
   menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    callbacks.onEditCategory(category);
+  });
+
+  name.title = 'Double-click to edit';
+  name.addEventListener('dblclick', (e) => {
     e.stopPropagation();
     callbacks.onEditCategory(category);
   });
