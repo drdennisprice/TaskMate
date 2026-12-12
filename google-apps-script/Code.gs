@@ -145,6 +145,9 @@ function applyTimeLogFormatting_(sheet) {
   if (lastRow < 2) return;
 
   const numRows = lastRow - 1;
+  // Re-running setup (e.g. after reconnecting) would otherwise throw
+  // "You cannot add alternating background colors to a range that already has them."
+  sheet.getBandings().forEach(function (b) { b.remove(); });
   sheet.getRange(2, 1, numRows, 5).applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY);
 
   sheet.setConditionalFormatRules([
